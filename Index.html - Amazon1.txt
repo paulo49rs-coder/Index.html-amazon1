@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mega Ofertas | Amazon Afiliados</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #ff5a1f;
+      --accent-2: #ff8a00;
+      --ok: #22c55e;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      --radius: 16px;
+      --maxw: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--maxw));
+      margin-inline: auto;
+    }
+
+    header {
+      background: linear-gradient(120deg, #ef4444, var(--accent-2));
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 1rem;
+      opacity: 0.95;
+      transition: opacity 0.2s ease;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .hero {
+      padding: 2.2rem 0 1.2rem;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, rgba(255, 90, 31, 0.2), rgba(255, 138, 0, 0.14));
+      border: 1px solid rgba(255, 138, 0, 0.35);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    section.category {
+      margin: 2rem 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      margin-bottom: 1rem;
+      color: #ffd1bf;
+      border-left: 5px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #111827 0%, #0b1220 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      background: #1f2937;
+    }
+
+    .card-content {
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      flex: 1;
+    }
+
+    .product-name {
+      font-size: 1rem;
+      font-weight: 700;
+      min-height: 48px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      color: #86efac;
+      font-weight: 800;
+    }
+
+    .offer-btn {
+      margin-top: auto;
+      text-decoration: none;
+      text-align: center;
+      background: linear-gradient(120deg, #ef4444, #f97316);
+      color: #fff;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .offer-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      margin-top: 2.2rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .footer-content {
+      padding: 1rem 0 1.4rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .disclaimer {
+      margin-top: 0.35rem;
+      opacity: 0.95;
+    }
+
+    @media (max-width: 620px) {
+      nav {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        gap: 0.85rem;
+      }
+
+      nav a {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="brand">Mega Ofertas</div>
+      <nav aria-label="Categorias">
+        <a href="#tvs">TVs</a>
+        <a href="#celulares">Celulares</a>
+        <a href="#cameras">Câmeras</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Destaque de ofertas">
+      <div class="hero-box">
+        <h1>As melhores promoções da Amazon em um só lugar</h1>
+        <p>Seleção especial de TVs, celulares e câmeras fotográficas com links de afiliado atualizados.</p>
+      </div>
+    </section>
+
+    <section id="tvs" class="category" aria-labelledby="titulo-tvs">
+      <h2 id="titulo-tvs" class="section-title">Ofertas em TVs</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=800&q=80" alt="Smart TV 50 polegadas 4K" />
+          <div class="card-content">
+            <h3 class="product-name">Smart TV 50" 4K UHD com HDR</h3>
+            <p class="price">R$ 2.399,00</p>
+            <a class="offer-btn" href="https://www.amazon.com.br/s?k=smart+tv+50+polegadas+4k+uhd&tag=paulo49rs0d-20" target="_blank" rel="noopener sponsored">Ver Oferta</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1601944177325-f8867652837f?auto=format&fit=crop&w=800&q=80" alt="TV QLED 55 polegadas" />
+          <div class="card-content">
+            <h3 class="product-name">TV QLED 55" 120Hz com Dolby Vision</h3>
+            <p class="price">R$ 3.799,90</p>
+            <a class="offer-btn" href="https://www.amazon.com.br/s?k=tv+qled+55+polegadas+120hz&tag=paulo49rs0d-20" target="_blank" rel="noopener sponsored">Ver Oferta</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=800&q=80" alt="TV OLED 65 polegadas" />
+          <div class="card-content">
+            <h3 class="product-name">TV OLED 65" 4K com Assistente de Voz</h3>
+            <p class="price">R$ 6.499,00</p>
+            <a class="offer-btn" href="https://www.amazon.com.br/s?k=tv+oled+65+polegadas+4k&tag=paulo49rs0d-20" target="_blank" rel="noopener sponsored">Ver Oferta</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80" alt="TV 43 polegadas Full HD" />
+          <div class="card-content">
+            <h3 class="product-name">Smart TV 43" Full HD com Wi-Fi</h3>
+            <p class="price">R$ 1.899,90</p>
+            <a class="offer-btn" href="https://www.amazon.com.br/s?k=smart+tv+43+polegadas+full+hd+wifi&tag=paulo49rs0d-20" target="_blank" rel="noopener sponsored">Ver Oferta</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="celulares" class="category" aria-labelledby="titulo-celulares">
+      <h2 id="titulo-celulares" class="section-title">Ofertas em Celulares</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80" alt="Smartphone premium com 256GB" />
+          <div class="card-content">
+            <h3 class="product-name">Smartphone 5G 256GB Tela AMOLED 120Hz</h3>
+            <p class="price">R$ 2.999,00</p>
+            <a class="offer-btn" href="https://www.amazon.com.br/s?k=smartphone+5g+256gb+amoled+120hz&tag=paulo49rs0d-20" target="_blank" rel="noopener sponsored">Ver Oferta</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80" alt="Celular intermediário 128GB" />
+          <div class="card-content">
+            <h3 class="product-name">Celular 128GB Câmera Tripla e NFC</h3>
+            <p class="price">R$ 1.499,00</p>
+            <a class="offer-btn" href="https://www.amazon.com.br/s?k=celular+128gb+camera+tripla+nfc&tag=paulo49rs0d-20" target="_blank" rel="noopener sponsored">Ver Oferta</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1567581935884-3349723552ca?auto=format&fit=crop&w=800&q=80" alt="Smartphone compacto 5G" />
+          <div class="card-content">
+            <h3 class="product-name">Smartphone Compacto 5G 128GB</h3>
+            <p class="price">R$ 1.999,90</p>
+            <a class="offer-btn" href="https://www.amazon.com.br/s?k=smartphone+compacto+5g+128gb&tag=paulo49rs0d-20" target="_blank" rel="noopener sponsored">Ver Oferta</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=800&q=80" alt="Celular de entrada com bateria grande" />
+          <div class="card-content">
+            <h3 class="product-name">Celular 64GB com Bateria de Longa Duração</h3>
+            <p class="price">R$ 899,90</p>
+            <a class="offer-btn" href="https://www.amazon.com.br/s?k=celular+64gb+bateria+longa+duracao&tag=paulo49rs0d-20" target="_blank" rel="noopener sponsored">Ver Oferta</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cameras" class="category" aria-labelledby="titulo-cameras">
+      <h2 id="titulo-cameras" class="section-title">Ofertas em Câmeras Fotográficas</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Câmera mirrorless profissional" />
+          <div class="card-content">
+            <h3 class="product-name">Câmera Mirrorless 24MP com Lente 18-55mm</h3>
+            <p class="price">R$ 4.799,00</p>
+            <a class="offer-btn" href="https://www.amazon.com.br/s?k=camera+mirrorless+24mp+lente+18-55mm&tag=paulo49rs0d-20" target="_blank" rel="noopener sponsored">Ver Oferta</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?auto=format&fit=crop&w=800&q=80" alt="Câmera DSLR com kit lente" />
+          <div class="card-content">
+            <h3 class="product-name">Câmera DSLR 32MP com Kit de Lente</h3>
+            <p class="price">R$ 3.999,90</p>
+            <a class="offer-btn" href="https://www.amazon.com.br/s?k=camera+dslr+32mp+kit+lente&tag=paulo49rs0d-20" target="_blank" rel="noopener sponsored">Ver Oferta</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80" alt="Câmera compacta para viagem" />
+          <div class="card-content">
+            <h3 class="product-name">Câmera Compacta 4K para Viagem e Vlog</h3>
+            <p class="price">R$ 2.299,00</p>
+            <a class="offer-btn" href="https://www.amazon.com.br/s?k=camera+compacta+4k+vlog+viagem&tag=paulo49rs0d-20" target="_blank" rel="noopener sponsored">Ver Oferta</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1512790182412-b19e6d62bc39?auto=format&fit=crop&w=800&q=80" alt="Action cam à prova d'água" />
+          <div class="card-content">
+            <h3 class="product-name">Action Cam 5.3K à Prova d'Água</h3>
+            <p class="price">R$ 1.899,00</p>
+            <a class="offer-btn" href="https://www.amazon.com.br/s?k=action+cam+4k+prova+dagua&tag=paulo49rs0d-20" target="_blank" rel="noopener sponsored">Ver Oferta</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p><strong>Mega Ofertas</strong> • Seleção de produtos e promoções da Amazon Brasil</p>
+      <p class="disclaimer">
+        Aviso: Como participante do Programa de Associados da Amazon, o site Mega Ofertas pode receber comissões por compras qualificadas feitas através dos links de afiliado.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
